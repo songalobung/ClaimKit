@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "case_id": "CK-0018",
+  "jurisdiction": "KE",
+  "dispute_type": "unauthorized_charges",
+  "jurisdiction_confirmed": true,
+  "facts_confirmed": true,
+  "facts": {
+    "ke_payment_service_covered": true,
+    "ke_single_verified_occurrence": true
+  },
+  "dates": {"payment_service_occurrence": "2026-11-23"},
+  "ke_verified_working_day": "2026-12-08",
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "statement",
+      "status": "reviewed",
+      "observed_dates": {"payment_service_occurrence": "2026-11-23"}
+    }
+  ]
+}

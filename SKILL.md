@@ -1,6 +1,7 @@
 ---
 name: claimkit
 description: Prepare evidence-based consumer dispute packages for refunds and returns, unauthorized charges, subscriptions, canceled flights, and defective products in the US, UK, and Kenya. Use for complaint drafts, evidence review, escalation research, and narrowly supported notice deadlines or ticket refunds.
+license: Apache-2.0
 ---
 
 # ClaimKit

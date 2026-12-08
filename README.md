@@ -23,7 +23,7 @@ Open `demo.zip` to see the assessment, evidence index, complaint draft, and esca
 
 ### Use ClaimKit with an agent
 
-Place the `claimkit` folder in your agent host’s skill directory, or open the repository and direct the agent to its skill instructions. Skill discovery depends on the host. Start with a synthetic case or a redacted summary of the facts. [Agent Skill instructions](SKILL.md) · [Intake and privacy guide](references/intake.md)
+For Codex, copy the `claimkit` folder into your project’s `.agents/skills/` directory, then open a new Codex session in that project and invoke `$claimkit`. You can also open the repository and direct an agent to its skill instructions. Start with a synthetic case or a redacted summary of the facts. [Agent Skill instructions](SKILL.md) · [Intake and privacy guide](references/intake.md)
 
 ## Coverage
 
@@ -32,7 +32,7 @@ Each dispute type includes an evidence checklist and draft package. The table sh
 | Dispute | United States | United Kingdom | Kenya |
 | --- | --- | --- | --- |
 | Refunds and returns | Complaint preparation | Standard distance-sale cancellation deadline | Complaint preparation |
-| Unauthorized charges | Standard billing-error notice deadline for covered credit cards | Complaint preparation | Complaint preparation |
+| Unauthorized charges | Standard billing-error notice deadline for covered credit cards | Complaint preparation | Standard filing date for covered payment services when the final working day is verified |
 | Subscriptions | Complaint preparation | Complaint preparation | Complaint preparation |
 | Flight cancellations | Potential ticket-price refund in qualifying cases | Complaint preparation | Complaint preparation |
 | Defective products | Complaint preparation | Standard short-term rejection deadline in qualifying cases | Complaint preparation |
@@ -45,7 +45,7 @@ Each dispute type includes an evidence checklist and draft package. The table sh
 2. **Check the assessment.** ClaimKit calculates an outcome only when the required facts and evidence match a reviewed rule. Missing or conflicting inputs return `uncertain`. Cases outside the calculation’s scope return `unsupported` and may still have a complaint route. [Official source registry](references/registry.json) · [Assessment schema](schemas/assessment.schema.json)
 3. **Review the drafts.** Use the evidence index to choose what to attach, fill in necessary details, and submit the complaint yourself. If you record activity in the case JSON, the ZIP also includes a private `follow-up.txt` with the latest status and any reply date promised by the business. [Follow-up guide](references/follow-up.md)
 
-The offline CLI uses the dated source registry and withholds rules and routes after 90 days without review. For a live case, the agent rechecks the official source and whether it applies. A calculated date describes the specific window named in the assessment. Review the draft and its assumptions before relying on it.
+The offline CLI uses the dated source registry and withholds rules and routes after 90 days without review. For a live case, the agent rechecks the official source and whether it applies. A calculated date describes the specific window named in the assessment. Review the draft and its assumptions before relying on it. [Source maintenance](references/source-maintenance.md)
 
 ## Privacy
 

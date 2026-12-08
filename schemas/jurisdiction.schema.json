@@ -209,7 +209,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -261,7 +262,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -313,7 +315,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -365,7 +368,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -417,7 +421,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -482,7 +487,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -534,7 +540,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -586,7 +593,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -638,7 +646,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -690,7 +699,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -755,7 +765,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -807,7 +818,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -859,7 +871,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -911,7 +924,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -963,7 +977,8 @@
                     "us_credit_notice",
                     "us_airfare_refund",
                     "uk_distance_notice",
-                    "uk_defect_rejection"
+                    "uk_defect_rejection",
+                    "ke_psp_filing"
                   ]
                 }
               }
@@ -978,7 +993,8 @@
         "us_credit_notice",
         "us_airfare_refund",
         "uk_distance_notice",
-        "uk_defect_rejection"
+        "uk_defect_rejection",
+        "ke_psp_filing"
       ],
       "additionalProperties": false,
       "properties": {
@@ -1225,6 +1241,94 @@
             },
             "calculation": {
               "const": "defect_notice"
+            }
+          }
+        },
+        "ke_psp_filing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "supporting_sources",
+            "facts",
+            "dates",
+            "evidence",
+            "calculation"
+          ],
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": [
+                "title",
+                "url",
+                "reviewed_on"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "reviewed_on": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              }
+            },
+            "supporting_sources": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "url",
+                  "reviewed_on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "reviewed_on": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                  }
+                }
+              }
+            },
+            "facts": {
+              "const": [
+                "ke_payment_service_covered",
+                "ke_single_verified_occurrence"
+              ]
+            },
+            "dates": {
+              "const": [
+                "payment_service_occurrence"
+              ]
+            },
+            "evidence": {
+              "const": [
+                "statement"
+              ]
+            },
+            "calculation": {
+              "const": "ke_payment_complaint"
             }
           }
         }

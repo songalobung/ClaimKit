@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from calculate_compensation import airfare_refund
-from calculate_deadlines import deadline_result
+from calculate_deadlines import deadline_result, kenya_nominal_date
 from common import CaseError, ROOT, read_json, registry, validate, write_new
 from follow_up import follow_up_text, summarize_follow_up
 from validate_evidence import check_evidence
@@ -20,6 +20,7 @@ DEADLINE_LABELS = {
     "credit_notice": "Standard written notice receipt deadline",
     "distance_notice": "Standard deadline to communicate cancellation",
     "defect_notice": "Standard short-term rejection deadline",
+    "ke_payment_complaint": "Standard filing date with the payment service provider",
 }
 NOTICE_DRAFT_GUIDANCE = {
     "credit_notice": (
@@ -34,6 +35,10 @@ NOTICE_DRAFT_GUIDANCE = {
     "defect_notice": (
         "If you are exercising the short-term right to reject, clearly tell the trader you are "
         "rejecting the identified goods and treating the contract as at an end."
+    ),
+    "ke_payment_complaint": (
+        "File promptly through the provider's official complaint channel. This date applies "
+        "to the verified working-day scenario only. Keep proof of filing and acknowledgment."
     ),
 }
 
@@ -91,8 +96,10 @@ def assess(case, data, as_of, *, withhold_rule=False, withhold_route=False):
     rule = data["rules"][entry["rule"]]
     if withhold_rule:
         reasons.append("The official rule could not be confirmed for this case.")
-    elif current(rule["source"], as_of):
+    elif all(current(source, as_of) for source in [rule["source"], *rule.get("supporting_sources", [])]):
         result["legal_source"] = rule["source"]
+        if rule.get("supporting_sources"):
+            result["supporting_sources"] = rule["supporting_sources"]
     else:
         reasons.append("The calculation source requires a current review.")
 
@@ -123,6 +130,20 @@ def assess(case, data, as_of, *, withhold_rule=False, withhold_route=False):
     amount = case.get("amount")
     if kind == "airfare_refund" and (not amount or amount["currency"] != "USD"):
         reasons.append("Confirm a positive USD ticket-only price from the receipt.")
+    if kind == "ke_payment_complaint" and "payment_service_occurrence" in dates:
+        occurrence = dates["payment_service_occurrence"]
+        if EARLIEST_MVP_DATE <= occurrence <= min(as_of, LATEST_MVP_DATE):
+            nominal_date = kenya_nominal_date(occurrence)
+            if nominal_date.weekday() >= 5:
+                reasons.append("The nominal filing date falls on a weekend. Check excluded-day rules manually.")
+            elif case.get("ke_verified_working_day") != nominal_date.isoformat():
+                reasons.append("Verify the nominal filing day against Kenyan public holidays and official non-working days.")
+        if not any(
+            item["kind"] == "statement" and item["status"] == "reviewed"
+            and item.get("observed_dates", {}).get("payment_service_occurrence") == occurrence.isoformat()
+            for item in case.get("evidence", [])
+        ):
+            reasons.append("Confirm the occurrence date against the reviewed payment record.")
     blocked = bool(reasons)
     if route_issue:
         reasons.append(route_issue)
@@ -154,6 +175,8 @@ def _assessment_text(result):
     if result["legal_source"]:
         source = result["legal_source"]
         lines.append(f"Rule source: {source['title']} ({source['url']}), reviewed {source['reviewed_on']}.")
+    for source in result.get("supporting_sources", []):
+        lines.append(f"Supporting source: {source['title']} ({source['url']}), reviewed {source['reviewed_on']}.")
     if result["escalation"]:
         route = result["escalation"]
         lines.append(route["route_note"])

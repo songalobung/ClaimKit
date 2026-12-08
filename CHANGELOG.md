@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 — 2026-12-08
 
 - Add a private follow-up log for contacts, promised replies, escalations and resolutions.
+- Calculate the standard Kenyan payment-service complaint filing date where regulation 39 applies and the final working day is verified.
+- Document monthly source review and clean Codex installation.
 
 ## Initial MVP
 

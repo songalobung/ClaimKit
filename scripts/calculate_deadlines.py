@@ -1,18 +1,23 @@
-"""Calendar-day arithmetic for the three supported notice windows."""
+"""Calendar-day arithmetic for supported notice windows."""
 from datetime import date, timedelta
+
+
+def kenya_nominal_date(occurrence):
+    return occurrence + timedelta(days=15)
 
 
 def deadline_result(kind, dates, as_of):
     if kind == "credit_notice":
-        anchor, days = dates["first_statement_sent"], 60
+        deadline = dates["first_statement_sent"] + timedelta(days=60)
     elif kind == "distance_notice":
-        anchor, days = dates["goods_received"], 14
+        deadline = dates["goods_received"] + timedelta(days=14)
     elif kind == "defect_notice":
         anchor = max(dates["goods_delivered"], dates["ownership_transferred"])
-        days = 30
+        deadline = anchor + timedelta(days=30)
+    elif kind == "ke_payment_complaint":
+        deadline = kenya_nominal_date(dates["payment_service_occurrence"])
     else:
         raise ValueError("Unrecognized deadline calculation.")
-    deadline = anchor + timedelta(days=days)
     status = "upcoming"
     if as_of == deadline:
         status = "due_today"

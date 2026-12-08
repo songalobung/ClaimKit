@@ -161,11 +161,12 @@
       "unauthorized_charges": {
         "recipient": "Payment provider",
         "route": {
-          "title": "Central Bank of Kenya — commercial bank complaints",
-          "url": "https://www.centralbank.go.ke/wp-content/uploads/2023/12/Customer-Complaints-Handling-Mechanism.pdf#page=1",
+          "title": "Central Bank of Kenya — National Payments System",
+          "url": "https://centralbank.go.ke/national-payments-system/",
           "reviewed_on": "2026-12-08"
         },
-        "route_note": "Notify the provider promptly. The linked CBK mechanism covers commercial banks. Verify the route for other payment providers."
+        "route_note": "Notify the provider promptly using its official complaint channel. Verify that the service is covered by the National Payment System Regulations before using the filing calculation. Check the separate CBK process for commercial bank complaints.",
+        "rule": "ke_psp_filing"
       },
       "subscriptions": {
         "recipient": "Subscription provider",
@@ -286,6 +287,36 @@
         "defect_record"
       ],
       "calculation": "defect_notice"
+    },
+    "ke_psp_filing": {
+      "source": {
+        "title": "Kenya Law — National Payment System Regulations, regulation 39(1)",
+        "url": "https://new.kenyalaw.org/akn/ke/act/ln/2014/109/eng%402022-12-31/source#page=22",
+        "reviewed_on": "2026-12-08"
+      },
+      "supporting_sources": [
+        {
+          "title": "Kenya Law — Interpretation and General Provisions Act, section 57",
+          "url": "https://new.kenyalaw.org/akn/ke/act/1956/38/eng%402022-12-31/source#page=22",
+          "reviewed_on": "2026-12-08"
+        },
+        {
+          "title": "Kenya Law — Public Holidays Act, sections 2–4 and Schedule",
+          "url": "https://new.kenyalaw.org/akn/ke/act/1912/21/eng%402024-04-26/source#page=5",
+          "reviewed_on": "2026-12-08"
+        }
+      ],
+      "facts": [
+        "ke_payment_service_covered",
+        "ke_single_verified_occurrence"
+      ],
+      "dates": [
+        "payment_service_occurrence"
+      ],
+      "evidence": [
+        "statement"
+      ],
+      "calculation": "ke_payment_complaint"
     }
   }
 }
