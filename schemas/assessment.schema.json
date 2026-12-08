@@ -329,6 +329,122 @@
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
         }
       }
+    },
+    "follow_up": {
+      "type": "object",
+      "required": [
+        "status",
+        "next_action",
+        "promised_reply",
+        "issues",
+        "events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "awaiting_reply",
+            "response_to_review",
+            "escalated",
+            "resolved",
+            "open",
+            "needs_review"
+          ]
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "promised_reply": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "date",
+                "as_of"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "as_of": {
+                  "enum": [
+                    "upcoming",
+                    "today",
+                    "passed"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "date"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "complaint_sent",
+                  "acknowledged",
+                  "response_received",
+                  "escalated",
+                  "resolved",
+                  "reopened"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "evidence_id": {
+                "type": "string",
+                "pattern": "^E[1-9][0-9]{0,3}(?![\\s\\S])"
+              },
+              "promised_reply_by": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
+            },
+            "if": {
+              "required": [
+                "promised_reply_by"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "complaint_sent",
+                    "acknowledged"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "allOf": [

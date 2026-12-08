@@ -9,6 +9,7 @@ from pathlib import Path
 from calculate_compensation import airfare_refund
 from calculate_deadlines import deadline_result
 from common import CaseError, ROOT, read_json, registry, validate, write_new
+from follow_up import follow_up_text, summarize_follow_up
 from validate_evidence import check_evidence
 
 # A maintenance window, not a statement about when each law took effect.
@@ -60,6 +61,8 @@ def assess(case, data, as_of, *, withhold_rule=False, withhold_route=False):
         "legal_source": None,
         "escalation": None,
     }
+    if case.get("activity"):
+        result["follow_up"] = summarize_follow_up(case["activity"], evidence["items"], as_of)
     reasons = result["reasons"]
     country = data["jurisdictions"].get(case["jurisdiction"], {})
     entry = country.get(case["dispute_type"])
@@ -155,6 +158,9 @@ def _assessment_text(result):
         route = result["escalation"]
         lines.append(route["route_note"])
         lines.append(f"Route source: {route['route']['url']}")
+    if "follow_up" in result:
+        status = result["follow_up"]["status"].replace("_", " ")
+        lines.append(f"Case follow-up: {status}. See follow-up.txt for the activity log.")
     return "\n".join(lines) + "\n"
 
 
@@ -181,6 +187,8 @@ def build_package(case, data, as_of, *, withhold_rule=False, withhold_route=Fals
         "assessment.txt": _assessment_text(result),
         "evidence-index.txt": "\n".join(evidence_lines) + "\n",
     }
+    if "follow_up" in result:
+        files["follow-up.txt"] = follow_up_text(result["follow_up"])
     for name in ("complaint-draft.txt", "escalation-draft.txt"):
         template = (ROOT / "assets" / "complaint-templates" / name).read_text(encoding="utf-8")
         files[name] = template.format_map(template_data)

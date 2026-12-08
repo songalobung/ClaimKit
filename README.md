@@ -27,6 +27,8 @@ On Windows, `py -3.13` can stand in for `python` if needed. To use the Agent Ski
 
 The ZIP contains `assessment.json`, a plain-text assessment, an evidence index, a complaint draft and an escalation draft. Use a new output path. The drafts need review and can be edited after extraction. Cases with unsupported calculations still get a package.
 
+Add optional activity entries to your local case JSON to track what happened after a complaint was prepared. Packages with activity include a private `follow-up.txt` showing the latest status, any reply date promised by the business and a suggested next action. See the [follow-up guide](references/follow-up.md).
+
 - `verified_rule_match` means confirmed inputs meet a reviewed calculation in the registry.
 - `uncertain` means applicability or an input, source or evidence check remains unresolved.
 - `unsupported` means no calculation covers the scenario or a known fact falls outside it. A route may still be available.

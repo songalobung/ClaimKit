@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "case_id": "CK-0017",
+  "jurisdiction": "KE",
+  "dispute_type": "subscriptions",
+  "jurisdiction_confirmed": true,
+  "facts_confirmed": true,
+  "dates": {
+    "charge_posted": "2026-11-22",
+    "cancellation_requested": "2026-11-16"
+  },
+  "evidence": [
+    {"id": "E1", "kind": "cancellation_record", "status": "reviewed"},
+    {"id": "E2", "kind": "correspondence", "status": "reviewed"}
+  ],
+  "activity": [
+    {"type": "complaint_sent", "date": "2026-11-23", "evidence_id": "E2"},
+    {
+      "type": "acknowledged",
+      "date": "2026-11-24",
+      "evidence_id": "E2",
+      "promised_reply_by": "2026-12-04"
+    }
+  ]
+}
