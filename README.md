@@ -1,52 +1,72 @@
 # ClaimKit
 
-ClaimKit is an Apache-2.0 Agent Skill for preparing consumer complaints. It uses a closed case schema, a dated registry of official sources, and offline Python scripts. An agent helps confirm facts and review evidence. The script applies the narrow rules and builds the package.
+**Prepare a consumer complaint with a clear timeline, an evidence checklist, and editable drafts.**
 
-## Coverage
+ClaimKit is an open-source Agent Skill and Python CLI for consumer disputes in the United States, United Kingdom, and Kenya. It helps you organize what happened, identify a possible escalation route, and apply a small set of calculations backed by official sources.
 
-| Dispute | United States | United Kingdom | Kenya |
-|---|---|---|---|
-| Refunds and returns | Draft and routing | Standard distance-sale cancellation deadline | Draft and routing |
-| Unauthorized charges | Standard covered credit-card billing notice deadline | Draft and routing | Draft and routing |
-| Subscriptions | Draft and routing | Draft and routing | Draft and routing |
-| Flight cancellations | Potential ticket-price refund for qualifying cases | Draft and routing | Draft and routing |
-| Defective products | Draft and routing | Standard short-term rejection deadline | Draft and routing |
+[![Tests](https://github.com/songalobung/ClaimKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/songalobung/ClaimKit/actions/workflows/tests.yml)
 
-All cells include evidence review and complaint drafts. A rule match is preliminary and relies on confirmed inputs. An elapsed date describes only the specific window calculated. The rule registry was reviewed on 2026-12-08. The CLI suppresses stale rules and routes after 90 days. The agent checks official sources again for a live case because the offline CLI cannot detect a change to a law or route.
+[Quickstart](#quickstart) · [Coverage](#coverage) · [How it works](#how-it-works) · [Contributing](#contributing)
 
-## Run a synthetic case
+## Quickstart
 
-Use Python 3.11 or later. From this folder:
+### Run a sample case
+
+Clone the repository or download its source. From the repository root, use Python 3.11 or later to run the synthetic US flight cancellation example.
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/generate_case.py examples/us-flight.json --out demo.zip
 ```
 
-On Windows, `py -3.13` can stand in for `python` if needed. To use the Agent Skill, copy the `claimkit` folder to your host's skill search path or open it as a project and direct the agent to [SKILL.md](SKILL.md). The latter also works for manual evaluation. Host discovery and invocation depend on the client.
+Open `demo.zip` to see the assessment, evidence index, complaint draft, and escalation draft. The sample models a USD 650 unused ticket. To run it again, choose a new output filename. [Sample case JSON](examples/us-flight.json)
 
-The ZIP contains `assessment.json`, a plain-text assessment, an evidence index, a complaint draft and an escalation draft. Use a new output path. The drafts need review and can be edited after extraction. Cases with unsupported calculations still get a package.
+### Use ClaimKit with an agent
 
-Add optional activity entries to your local case JSON to track what happened after a complaint was prepared. Packages with activity include a private `follow-up.txt` showing the latest status, any reply date promised by the business and a suggested next action. See the [follow-up guide](references/follow-up.md).
+Place the `claimkit` folder in your agent host’s skill directory, or open the repository and direct the agent to its skill instructions. Skill discovery depends on the host. Start with a synthetic case or a redacted summary of the facts. [Agent Skill instructions](SKILL.md) · [Intake and privacy guide](references/intake.md)
 
-- `verified_rule_match` means confirmed inputs meet a reviewed calculation in the registry.
-- `uncertain` means applicability or an input, source or evidence check remains unresolved.
-- `unsupported` means no calculation covers the scenario or a known fact falls outside it. A route may still be available.
+## Coverage
 
-## Prepare a local review copy
+Each dispute type includes an evidence checklist and draft package. The table shows where the MVP can also calculate a deadline or estimate a refund.
+
+| Dispute | United States | United Kingdom | Kenya |
+| --- | --- | --- | --- |
+| Refunds and returns | Complaint preparation | Standard distance-sale cancellation deadline | Complaint preparation |
+| Unauthorized charges | Standard billing-error notice deadline for covered credit cards | Complaint preparation | Complaint preparation |
+| Subscriptions | Complaint preparation | Complaint preparation | Complaint preparation |
+| Flight cancellations | Potential ticket-price refund in qualifying cases | Complaint preparation | Complaint preparation |
+| Defective products | Complaint preparation | Standard short-term rejection deadline in qualifying cases | Complaint preparation |
+
+[United States reference](references/jurisdictions/us.md) · [United Kingdom reference](references/jurisdictions/uk.md) · [Kenya reference](references/jurisdictions/ke.md)
+
+## How it works
+
+1. **Record the facts.** Confirm the jurisdiction and dispute type, add relevant dates and amounts, and record which evidence you reviewed. [Case schema](schemas/case.schema.json)
+2. **Check the assessment.** ClaimKit calculates an outcome only when the required facts and evidence match a reviewed rule. Missing or conflicting inputs return `uncertain`. Cases outside the calculation’s scope return `unsupported` and may still have a complaint route. [Official source registry](references/registry.json) · [Assessment schema](schemas/assessment.schema.json)
+3. **Review the drafts.** Use the evidence index to choose what to attach, fill in necessary details, and submit the complaint yourself. If you record activity in the case JSON, the ZIP also includes a private `follow-up.txt` with the latest status and any reply date promised by the business. [Follow-up guide](references/follow-up.md)
+
+The offline CLI uses the dated source registry and withholds rules and routes after 90 days without review. For a live case, the agent rechecks the official source and whether it applies. A calculated date describes the specific window named in the assessment. Review the draft and its assumptions before relying on it.
+
+## Privacy
+
+The CLI processes local files and makes no network requests. The case ZIP uses structured facts and evidence IDs, while original documents stay with you. Case dates, amounts, and follow-up entries can still be sensitive.
+
+For a text-based PDF, install the optional PDF dependency and generate a separate text copy for review. Review it manually for identifiers the pattern-based redaction may miss. [Security and privacy guidance](SECURITY.md)
 
 ```sh
 python -m pip install -r requirements-pdf.txt
 python scripts/redact_sensitive_data.py sample.pdf --out sample.review.txt
 ```
 
-The PDF dependency is optional for normal case preparation. Redaction is heuristic and requires manual review. The package uses structured facts only and excludes original evidence. See [security and privacy](SECURITY.md) and the [intake reference](references/intake.md).
+## Contributing
 
-## Develop and test
+Run the test suite before submitting a change. GitHub Actions tests Windows and Ubuntu with Python 3.11 and 3.13. Use synthetic fixtures, and include the official source, scope, and boundary tests when adding a rule. [Contribution guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-The runtime modules handle evidence checks, rule selection, calendar arithmetic, ticket-price reimbursement, local redaction and package generation. See [contribution guidelines](CONTRIBUTING.md) for extending a rule. GitHub Actions defines a Windows and Ubuntu test matrix.
+## License
+
+Apache License 2.0. Copyright 2026 @songalobung. [License](LICENSE) · [Notice](NOTICE)
