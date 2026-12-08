@@ -8,6 +8,8 @@ ClaimKit is an open-source Agent Skill and Python CLI for consumer disputes in t
 
 [Quickstart](#quickstart) · [Coverage](#coverage) · [How it works](#how-it-works) · [Contributing](#contributing)
 
+Prefer a form or an integration? Try the [local browser workbench](web/README.md) or [MCP server](references/mcp.md).
+
 ## Quickstart
 
 ### Run a sample case

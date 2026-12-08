@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add a local MCP server for case assessments and draft packages.
+- Add a local browser workbench that reuses the ClaimKit engine.
+
 ## 0.1.0 — 2026-12-08
 
 - Add a private follow-up log for contacts, promised replies, escalations and resolutions.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClaimKit · Case workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <strong class="brand">ClaimKit<span>.</span></strong>
+      <span class="local">Local workspace</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>Prepare a consumer complaint</h1>
+      <p>Review evidence, check your next step, and export an editable complaint package.</p>
+    </section>
+    <noscript>Enable JavaScript to use the editor and export a case package.</noscript>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="case-heading">
+        <div class="panel-header">
+          <h2 id="case-heading">Case details</h2>
+          <button type="button" id="reset" class="secondary">New case</button>
+        </div>
+        <div class="samples">
+          <label for="sample">Try a synthetic case</label>
+          <div class="sample-line"><select id="sample"></select><button type="button" id="load" class="secondary">Load example</button></div>
+        </div>
+        <div class="fields">
+          <label>Jurisdiction<select id="jurisdiction"></select></label>
+          <label>Dispute type<select id="dispute"></select></label>
+          <label class="verify"><input type="checkbox" id="jurisdiction-confirmed"> Applicable jurisdiction confirmed</label>
+        </div>
+        <details id="intake" open>
+          <summary>Evidence and rule conditions</summary>
+          <div class="detail-body">
+            <label class="verify"><input type="checkbox" id="facts-confirmed"> Confirmed case facts against the evidence</label>
+            <div class="fields" id="dates"></div>
+            <div id="facts"></div>
+            <div id="evidence" class="evidence-list"></div>
+          </div>
+        </details>
+        <details id="advanced">
+          <summary>Structured case JSON</summary>
+          <div class="detail-body">
+            <label for="case-json">Edit a structured case or paste an existing case JSON to include its activity log.</label>
+            <textarea id="case-json" rows="11" maxlength="262144" spellcheck="false"></textarea>
+            <button type="button" id="apply-json" class="secondary">Apply JSON</button>
+          </div>
+        </details>
+      </section>
+      <section class="panel result" aria-labelledby="results-heading">
+        <h2 id="results-heading">Review and export</h2>
+        <div id="source-links"></div>
+        <label class="verify"><input type="checkbox" id="rule-checked"> Verified applicable rule and exceptions with official sources</label>
+        <label class="verify"><input type="checkbox" id="route-checked"> Verified the complaint route</label>
+        <div class="actions">
+          <button type="button" id="assess" class="primary">Assess case</button>
+          <button type="button" id="download" class="secondary">Download ZIP</button>
+        </div>
+        <p class="hint">Case data stays in this session until you export. Use structured facts and evidence IDs.</p>
+        <div id="results" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

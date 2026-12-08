@@ -27,7 +27,10 @@ def _invalid_constant(_):
 
 def read_json(path: Path):
     with path.open("rb") as stream:
-        data = stream.read(MAX_JSON_BYTES + 1)
+        return parse_json(stream.read(MAX_JSON_BYTES + 1))
+
+
+def parse_json(data):
     if len(data) > MAX_JSON_BYTES:
         raise CaseError("JSON exceeds the 256 KiB input limit.")
     try:
