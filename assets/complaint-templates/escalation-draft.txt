@@ -1,0 +1,15 @@
+DRAFT FOR REVIEW
+
+To the team handling {channel}
+
+I am seeking help with a {topic}.
+
+[Name the business, summarize what happened and list your attempts to resolve it. Include its final response if you received one.]
+{timeline}
+
+{request}
+
+Reviewed evidence IDs: {evidence_ids}
+[Explain the outcome you want and why this channel can consider the complaint.]
+
+[Your name]

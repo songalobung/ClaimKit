@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "case_id": "CK-0016",
+  "jurisdiction": "KE",
+  "dispute_type": "subscriptions",
+  "jurisdiction_confirmed": true,
+  "facts_confirmed": true,
+  "dates": {
+    "charge_posted": "2026-11-22",
+    "cancellation_requested": "2026-11-16"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "cancellation_record",
+      "status": "reviewed"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "case_id": "CK-0015",
+  "jurisdiction": "KE",
+  "dispute_type": "defective_products",
+  "jurisdiction_confirmed": true,
+  "facts_confirmed": true,
+  "dates": {
+    "purchase": "2026-11-22",
+    "defect_discovered": "2026-11-25"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "receipt",
+      "status": "reviewed"
+    },
+    {
+      "id": "E2",
+      "kind": "defect_record",
+      "status": "reported"
+    }
+  ]
+}

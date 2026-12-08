@@ -1,0 +1,291 @@
+{
+  "disputes": {
+    "refunds_returns": {
+      "label": "Refund or return",
+      "request": "Please review my return request, confirm the applicable terms and tell me how you can resolve it.",
+      "evidence": [
+        "receipt",
+        "terms",
+        "delivery_record",
+        "correspondence"
+      ]
+    },
+    "unauthorized_charges": {
+      "label": "Unauthorized charge",
+      "request": "Please investigate the transaction I report as unauthorized, explain the outcome in writing and correct the charge if appropriate.",
+      "evidence": [
+        "statement",
+        "correspondence"
+      ]
+    },
+    "subscriptions": {
+      "label": "Subscription dispute",
+      "request": "Please confirm cancellation of future renewals, review the disputed charges and provide the enrollment and cancellation records you relied on.",
+      "evidence": [
+        "terms",
+        "receipt",
+        "cancellation_record",
+        "correspondence"
+      ]
+    },
+    "flight_cancellations": {
+      "label": "Flight cancellation",
+      "request": "Please review the canceled booking, explain the refund or rebooking options and confirm any refund you will issue.",
+      "evidence": [
+        "booking",
+        "receipt",
+        "cancellation_record",
+        "correspondence"
+      ]
+    },
+    "defective_products": {
+      "label": "Defective product",
+      "request": "Please investigate the reported defect and confirm the remedy you can offer, including return or collection instructions if relevant.",
+      "evidence": [
+        "receipt",
+        "delivery_record",
+        "defect_record",
+        "correspondence"
+      ]
+    }
+  },
+  "jurisdictions": {
+    "US": {
+      "refunds_returns": {
+        "recipient": "Seller",
+        "route": {
+          "title": "USAGov — company product and service complaints",
+          "url": "https://www.usa.gov/company-product-service-complaints",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Check the seller policy and the relevant state consumer office. Store terms and state law can change the result."
+      },
+      "unauthorized_charges": {
+        "recipient": "Card issuer",
+        "route": {
+          "title": "CFPB — financial product complaints",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Notify the issuer promptly. For the covered written-notice route, use the issuer's designated billing-inquiries address or approved electronic channel. CFPB is a possible escalation for financial complaints.",
+        "rule": "us_credit_notice"
+      },
+      "subscriptions": {
+        "recipient": "Subscription provider",
+        "route": {
+          "title": "USAGov — company product and service complaints",
+          "url": "https://www.usa.gov/company-product-service-complaints",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Check enrollment disclosures, cancellation confirmation and applicable state rules. Use the local consumer protection office for further help."
+      },
+      "flight_cancellations": {
+        "recipient": "Airline",
+        "route": {
+          "title": "US DOT — aviation consumer complaints",
+          "url": "https://www.transportation.gov/airconsumer/file-consumer-complaint",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Ask the airline or responsible ticket seller first. Review the DOT aviation complaint process if unresolved.",
+        "rule": "us_airfare_refund"
+      },
+      "defective_products": {
+        "recipient": "Seller",
+        "route": {
+          "title": "USAGov — company product and service complaints",
+          "url": "https://www.usa.gov/company-product-service-complaints",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Check warranty and state remedies. A local consumer protection office can help identify the route."
+      }
+    },
+    "UK": {
+      "refunds_returns": {
+        "recipient": "Trader",
+        "route": {
+          "title": "GOV.UK — consumer rights and advice",
+          "url": "https://www.gov.uk/consumer-protection-rights",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Ask the trader first. Use the consumer advice service listed for your UK nation.",
+        "rule": "uk_distance_notice"
+      },
+      "unauthorized_charges": {
+        "recipient": "Payment provider",
+        "route": {
+          "title": "Financial Ombudsman Service — how to complain",
+          "url": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Tell the provider promptly. Check the Ombudsman's jurisdiction and referral conditions before escalation."
+      },
+      "subscriptions": {
+        "recipient": "Subscription provider",
+        "route": {
+          "title": "GOV.UK — consumer rights and advice",
+          "url": "https://www.gov.uk/consumer-protection-rights",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Confirm the contract date, sector, terms and any cancellation record. Ask the relevant consumer advice service about current rights."
+      },
+      "flight_cancellations": {
+        "recipient": "Airline",
+        "route": {
+          "title": "UK Civil Aviation Authority — Alternative Dispute Resolution",
+          "url": "https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/alternative-dispute-resolution/",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Complain to the airline first. Check its approved ADR scheme and whether CAA PACT can help if there is no applicable ADR scheme."
+      },
+      "defective_products": {
+        "recipient": "Trader",
+        "route": {
+          "title": "GOV.UK — consumer rights and advice",
+          "url": "https://www.gov.uk/consumer-protection-rights",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Ask the trader first. Use the consumer advice service listed for your UK nation.",
+        "rule": "uk_defect_rejection"
+      }
+    },
+    "KE": {
+      "refunds_returns": {
+        "recipient": "Seller",
+        "route": {
+          "title": "Competition Authority of Kenya — Consumer Protection",
+          "url": "https://cak.go.ke/consumer-protection",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Check the seller policy and the grounds for the complaint. CAK can assess matters within its consumer protection remit."
+      },
+      "unauthorized_charges": {
+        "recipient": "Payment provider",
+        "route": {
+          "title": "Central Bank of Kenya — commercial bank complaints",
+          "url": "https://www.centralbank.go.ke/wp-content/uploads/2023/12/Customer-Complaints-Handling-Mechanism.pdf#page=1",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Notify the provider promptly. The linked CBK mechanism covers commercial banks. Verify the route for other payment providers."
+      },
+      "subscriptions": {
+        "recipient": "Subscription provider",
+        "route": {
+          "title": "Competition Authority of Kenya — Consumer Protection",
+          "url": "https://cak.go.ke/consumer-protection",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Check terms and the cancellation record. CAK may be relevant to misleading conduct. Verify sector-specific channels separately."
+      },
+      "flight_cancellations": {
+        "recipient": "Airline",
+        "route": {
+          "title": "Kenya Civil Aviation Authority — complaints management",
+          "url": "https://www.kcaa.or.ke/complaints-management",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "Contact the airline first and check whether the matter falls within KCAA's mandate."
+      },
+      "defective_products": {
+        "recipient": "Seller",
+        "route": {
+          "title": "Competition Authority of Kenya — Consumer Protection",
+          "url": "https://cak.go.ke/consumer-protection",
+          "reviewed_on": "2026-12-08"
+        },
+        "route_note": "CAK may consider administrative remedies such as repair, replacement or refund for complaints within its remit."
+      }
+    }
+  },
+  "rules": {
+    "us_credit_notice": {
+      "source": {
+        "title": "CFPB Regulation Z — 12 CFR 1026.13(a)(1), (b)",
+        "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/13/",
+        "reviewed_on": "2026-12-08"
+      },
+      "facts": [
+        "consumer_open_end_credit_card",
+        "unauthorized_extension_of_credit",
+        "first_statement_transmitted"
+      ],
+      "dates": [
+        "first_statement_sent"
+      ],
+      "evidence": [
+        "statement"
+      ],
+      "calculation": "credit_notice"
+    },
+    "us_airfare_refund": {
+      "source": {
+        "title": "US DOT — Refunds, canceled flights and ticket refunds",
+        "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds",
+        "reviewed_on": "2026-12-08"
+      },
+      "facts": [
+        "flight_to_from_or_within_us",
+        "airline_canceled",
+        "airline_merchant_of_record",
+        "ticket_wholly_unused",
+        "no_alternative_accepted",
+        "no_prior_refund",
+        "amount_is_ticket_price_only"
+      ],
+      "dates": [
+        "flight_canceled"
+      ],
+      "evidence": [
+        "booking",
+        "receipt",
+        "cancellation_record"
+      ],
+      "calculation": "airfare_refund"
+    },
+    "uk_distance_notice": {
+      "source": {
+        "title": "UK Consumer Contracts Regulations 2013 — regulation 30",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30?timeline=false&view=extent",
+        "reviewed_on": "2026-12-08"
+      },
+      "facts": [
+        "qualifying_distance_goods_contract",
+        "single_delivery",
+        "no_cancellation_exception",
+        "required_cancellation_information_provided"
+      ],
+      "dates": [
+        "goods_received"
+      ],
+      "evidence": [
+        "delivery_record",
+        "terms"
+      ],
+      "calculation": "distance_notice"
+    },
+    "uk_defect_rejection": {
+      "source": {
+        "title": "UK Consumer Rights Act 2015 — section 22",
+        "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/22",
+        "reviewed_on": "2026-12-08"
+      },
+      "facts": [
+        "consumer_goods_purchase_from_trader",
+        "qualifying_nonconformity",
+        "nonperishable",
+        "no_repair_or_replacement_requested_or_agreed",
+        "no_later_rejection_agreement",
+        "trader_installation_not_required"
+      ],
+      "dates": [
+        "goods_delivered",
+        "ownership_transferred"
+      ],
+      "evidence": [
+        "receipt",
+        "delivery_record",
+        "defect_record"
+      ],
+      "calculation": "defect_notice"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+DRAFT FOR REVIEW
+
+Dear {recipient},
+
+I am writing about a {topic}.
+
+[Explain what happened using confirmed facts. Add any necessary reference through the recipient's verified channel.]
+{timeline}
+
+{request}
+
+[Describe what you have already tried and include only the necessary supporting copies.]
+Reviewed evidence IDs: {evidence_ids}
+
+Please confirm receipt and respond in writing.
+
+[Your name]

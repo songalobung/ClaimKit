@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case_id": "CK-0012",
+  "jurisdiction": "US",
+  "dispute_type": "flight_cancellations",
+  "jurisdiction_confirmed": true,
+  "facts_confirmed": true,
+  "dates": {
+    "flight_canceled": "2026-11-22"
+  },
+  "facts": {
+    "flight_to_from_or_within_us": true,
+    "airline_canceled": true,
+    "airline_merchant_of_record": true,
+    "ticket_wholly_unused": true,
+    "no_alternative_accepted": true,
+    "no_prior_refund": true,
+    "amount_is_ticket_price_only": true
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "booking",
+      "status": "reviewed"
+    },
+    {
+      "id": "E2",
+      "kind": "receipt",
+      "status": "reviewed"
+    },
+    {
+      "id": "E3",
+      "kind": "cancellation_record",
+      "status": "reviewed"
+    }
+  ],
+  "amount": {
+    "currency": "USD",
+    "minor_units": 65000
+  }
+}

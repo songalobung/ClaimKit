@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "case_id": "CK-0011",
+  "jurisdiction": "US",
+  "dispute_type": "unauthorized_charges",
+  "jurisdiction_confirmed": true,
+  "facts_confirmed": true,
+  "dates": {
+    "first_statement_sent": "2026-10-09",
+    "charge_posted": "2026-10-08"
+  },
+  "facts": {
+    "consumer_open_end_credit_card": true,
+    "unauthorized_extension_of_credit": true,
+    "first_statement_transmitted": true
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "statement",
+      "status": "reviewed"
+    }
+  ]
+}

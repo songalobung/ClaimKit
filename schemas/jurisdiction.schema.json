@@ -1,0 +1,1234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClaimKit jurisdiction and rule registry",
+  "type": "object",
+  "required": [
+    "disputes",
+    "jurisdictions",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "disputes": {
+      "type": "object",
+      "required": [
+        "refunds_returns",
+        "unauthorized_charges",
+        "subscriptions",
+        "flight_cancellations",
+        "defective_products"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "refunds_returns": {
+          "type": "object",
+          "required": [
+            "label",
+            "request",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "request": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unauthorized_charges": {
+          "type": "object",
+          "required": [
+            "label",
+            "request",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "request": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "subscriptions": {
+          "type": "object",
+          "required": [
+            "label",
+            "request",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "request": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "flight_cancellations": {
+          "type": "object",
+          "required": [
+            "label",
+            "request",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "request": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "defective_products": {
+          "type": "object",
+          "required": [
+            "label",
+            "request",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "request": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "jurisdictions": {
+      "type": "object",
+      "required": [
+        "US",
+        "UK",
+        "KE"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "US": {
+          "type": "object",
+          "required": [
+            "refunds_returns",
+            "unauthorized_charges",
+            "subscriptions",
+            "flight_cancellations",
+            "defective_products"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "refunds_returns": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "unauthorized_charges": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "subscriptions": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "flight_cancellations": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "defective_products": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "UK": {
+          "type": "object",
+          "required": [
+            "refunds_returns",
+            "unauthorized_charges",
+            "subscriptions",
+            "flight_cancellations",
+            "defective_products"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "refunds_returns": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "unauthorized_charges": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "subscriptions": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "flight_cancellations": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "defective_products": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "KE": {
+          "type": "object",
+          "required": [
+            "refunds_returns",
+            "unauthorized_charges",
+            "subscriptions",
+            "flight_cancellations",
+            "defective_products"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "refunds_returns": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "unauthorized_charges": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "subscriptions": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "flight_cancellations": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            },
+            "defective_products": {
+              "type": "object",
+              "required": [
+                "recipient",
+                "route",
+                "route_note"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "recipient": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "route": {
+                  "type": "object",
+                  "required": [
+                    "title",
+                    "url",
+                    "reviewed_on"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "reviewed_on": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                },
+                "route_note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rule": {
+                  "enum": [
+                    "us_credit_notice",
+                    "us_airfare_refund",
+                    "uk_distance_notice",
+                    "uk_defect_rejection"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": [
+        "us_credit_notice",
+        "us_airfare_refund",
+        "uk_distance_notice",
+        "uk_defect_rejection"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "us_credit_notice": {
+          "type": "object",
+          "required": [
+            "source",
+            "facts",
+            "dates",
+            "evidence",
+            "calculation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": [
+                "title",
+                "url",
+                "reviewed_on"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "reviewed_on": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              }
+            },
+            "facts": {
+              "const": [
+                "consumer_open_end_credit_card",
+                "unauthorized_extension_of_credit",
+                "first_statement_transmitted"
+              ]
+            },
+            "dates": {
+              "const": [
+                "first_statement_sent"
+              ]
+            },
+            "evidence": {
+              "const": [
+                "statement"
+              ]
+            },
+            "calculation": {
+              "const": "credit_notice"
+            }
+          }
+        },
+        "us_airfare_refund": {
+          "type": "object",
+          "required": [
+            "source",
+            "facts",
+            "dates",
+            "evidence",
+            "calculation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": [
+                "title",
+                "url",
+                "reviewed_on"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "reviewed_on": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              }
+            },
+            "facts": {
+              "const": [
+                "flight_to_from_or_within_us",
+                "airline_canceled",
+                "airline_merchant_of_record",
+                "ticket_wholly_unused",
+                "no_alternative_accepted",
+                "no_prior_refund",
+                "amount_is_ticket_price_only"
+              ]
+            },
+            "dates": {
+              "const": [
+                "flight_canceled"
+              ]
+            },
+            "evidence": {
+              "const": [
+                "booking",
+                "receipt",
+                "cancellation_record"
+              ]
+            },
+            "calculation": {
+              "const": "airfare_refund"
+            }
+          }
+        },
+        "uk_distance_notice": {
+          "type": "object",
+          "required": [
+            "source",
+            "facts",
+            "dates",
+            "evidence",
+            "calculation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": [
+                "title",
+                "url",
+                "reviewed_on"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "reviewed_on": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              }
+            },
+            "facts": {
+              "const": [
+                "qualifying_distance_goods_contract",
+                "single_delivery",
+                "no_cancellation_exception",
+                "required_cancellation_information_provided"
+              ]
+            },
+            "dates": {
+              "const": [
+                "goods_received"
+              ]
+            },
+            "evidence": {
+              "const": [
+                "delivery_record",
+                "terms"
+              ]
+            },
+            "calculation": {
+              "const": "distance_notice"
+            }
+          }
+        },
+        "uk_defect_rejection": {
+          "type": "object",
+          "required": [
+            "source",
+            "facts",
+            "dates",
+            "evidence",
+            "calculation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": [
+                "title",
+                "url",
+                "reviewed_on"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "reviewed_on": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                }
+              }
+            },
+            "facts": {
+              "const": [
+                "consumer_goods_purchase_from_trader",
+                "qualifying_nonconformity",
+                "nonperishable",
+                "no_repair_or_replacement_requested_or_agreed",
+                "no_later_rejection_agreement",
+                "trader_installation_not_required"
+              ]
+            },
+            "dates": {
+              "const": [
+                "goods_delivered",
+                "ownership_transferred"
+              ]
+            },
+            "evidence": {
+              "const": [
+                "receipt",
+                "delivery_record",
+                "defect_record"
+              ]
+            },
+            "calculation": {
+              "const": "defect_notice"
+            }
+          }
+        }
+      }
+    }
+  }
+}

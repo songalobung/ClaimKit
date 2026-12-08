@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "case_id": "CK-0014",
+  "jurisdiction": "UK",
+  "dispute_type": "defective_products",
+  "jurisdiction_confirmed": true,
+  "facts_confirmed": true,
+  "dates": {
+    "ownership_transferred": "2026-11-20",
+    "goods_delivered": "2026-11-22"
+  },
+  "facts": {
+    "consumer_goods_purchase_from_trader": true,
+    "qualifying_nonconformity": true,
+    "nonperishable": true,
+    "no_repair_or_replacement_requested_or_agreed": true,
+    "no_later_rejection_agreement": true,
+    "trader_installation_not_required": true
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "receipt",
+      "status": "reviewed"
+    },
+    {
+      "id": "E2",
+      "kind": "delivery_record",
+      "status": "reviewed"
+    },
+    {
+      "id": "E3",
+      "kind": "defect_record",
+      "status": "reviewed"
+    }
+  ]
+}
